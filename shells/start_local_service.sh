@@ -14,7 +14,7 @@ echo "api service started..."
 # start dashboard
 cd quant-mantis || exit
 # 定义你的进程名字
-NAME="deephole_dashboard_dev"
+NAME="deephole_dashboard"
 
 # 检查是否存在
 # 正确判断 pm2 进程是否存在（在线/停止都算存在）
@@ -23,6 +23,10 @@ if pm2 list | grep -q "$NAME"; then
     pm2 start "$NAME"
 else
     echo "🆕 进程 $NAME 不存在，全新启动"
-    pm2 start "npm run dev" --name "$NAME"
+        # 先打包
+    echo "running vite build..."
+    npm run build
+    pm2 start "npx serve dist -l 5173" --name "$NAME"
+    # pm2 start "npm run dev" --name "$NAME"
 fi
 echo "dashboard started.."

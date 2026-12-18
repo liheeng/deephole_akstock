@@ -224,8 +224,7 @@ export default function ViewSysLogPage() {
       <Stack
         direction="row"
         spacing={2}
-        sx={{ mb: 1, flexWrap: "wrap" }}
-        alignItems="center"
+        sx={{ mb: 1, flexWrap: "wrap", alignItems: "center" }}
       >
         {/* 过滤关键字 */}
         <TextField
